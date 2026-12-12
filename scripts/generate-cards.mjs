@@ -110,13 +110,14 @@ try {
         name,
         fs.readFileSync(join(temp, "assets", name + "-dark.svg"), "utf8"),
       );
+      const alias = {about:"activities","button-2":"download-lunar"};
       const target =
-        name === "stats" ? "assets/stats.svg" : dir + "/" + name + ".svg";
+        name === "stats" ? "assets/stats.svg" : dir + "/" + (alias[name] || name) + ".svg";
       fs.writeFileSync(target, svg);
       const url =
         name === "stats"
           ? "https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/stats.svg?v=expressive3"
-          : ["about", "button-2"].includes(name) ? target + "?v=lunar" : target;
+          : target;
       return '<img src="' + url + '"' + attrs + ">";
     },
   );
@@ -141,9 +142,10 @@ try {
           .replaceAll("#38BDF8", "#ffcc80"),
       );
   }
+  fs.copyFileSync("assets/langs.svg", dir + "/snake.svg");
   md = md.replace(
     '<img src="assets/expressive/streak.svg"',
-    '<img src="https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/langs.svg?v=snake4" width="100%" alt="Змейка на графике активности">\n\n<img src="assets/expressive/streak.svg"',
+    '<img src="assets/expressive/snake.svg" width="100%" alt="Змейка на графике активности">\n\n<img src="assets/expressive/streak.svg"',
   );
   fs.writeFileSync("README.md", md);
   if (process.env.GITHUB_ACTIONS === "true")
