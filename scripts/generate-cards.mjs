@@ -103,6 +103,7 @@ try {
   const dir = "assets/expressive";
   fs.mkdirSync(dir, { recursive: true });
   let md = fs.readFileSync(join(temp, "README.md"), "utf8");
+  md = md.replace(/^<a [^\n]*src="assets\/credit-light\.svg"[^\n]*<\/a>\r?\n\r?\n/m, "");
   md = md.replace(
     /<picture>.*?<img src="assets\/([\w-]+)-light.svg"([^>]+)><\/picture>/g,
     (_, name, attrs) => {

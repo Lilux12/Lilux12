@@ -18,6 +18,4 @@
 
 <a href="https://github.com/Lilux12?tab=repositories"><img src="assets/expressive/button-1.svg" width="auto" alt="Все репозитории"></a>&nbsp;&nbsp;<a href="https://github.com/Lilux12/LunarMod/releases"><img src="assets/expressive/download-lunar.svg" width="auto" alt="Скачать LunarMod"></a>
 
-<a href="https://metawka.github.io/expressive-profile/?from=Lilux12"><img src="assets/expressive/credit.svg" width="auto" alt="Made with Expressive Profile"></a>
-
 </div>
