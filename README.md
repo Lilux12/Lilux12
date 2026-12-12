@@ -4,9 +4,9 @@
 
 <img src="assets/expressive/wave.svg" width="100%" alt="">
 
-<a href="https://github.com/Lilux12/backrooms-lan"><img src="assets/expressive/project-backrooms-lan.svg" width="49%" alt="backrooms-lan"></a>&nbsp;<a href="https://github.com/Lilux12/LunarMod"><img src="assets/expressive/project-lunarmod.svg" width="49%" alt="LunarMod"></a>
+<a href="https://github.com/Lilux12/backrooms-lan"><img src="assets/expressive/backrooms-night.svg" width="49%" alt="backrooms-lan"></a>&nbsp;<a href="https://github.com/Lilux12/LunarMod"><img src="assets/expressive/lunar-night.svg" width="49%" alt="LunarMod"></a>
 
-<img src="assets/expressive/activities.svg" width="100%" alt="Чем я занимаюсь">
+<picture><source media="(max-width: 600px)" srcset="assets/expressive/badges-mobile.svg"><img src="assets/expressive/badges.svg" width="100%" alt="Достижения в проектах: 11 уровней, релиз LunarMod, кооператив до 8 игроков, мод для Minecraft, Bluetooth, три языка программирования"></picture>
 
 <img src="assets/expressive/stack.svg" width="100%" alt="Мои инструменты">
 

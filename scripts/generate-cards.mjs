@@ -1,3 +1,4 @@
+import { showcase, projectArt } from "./showcase.mjs";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -85,10 +86,17 @@ function customize(name, svg) {
       },
     );
   }
+  if (name === "about") {
+    const phone = showcase(svg, true).replace("</svg>", css + "</svg>");
+    fs.writeFileSync("assets/expressive/badges-mobile.svg", phone);
+    svg = showcase(svg);
+  }
+  if (name.startsWith("project-"))
+    svg = svg.replace("</svg>", projectArt(name) + "</svg>");
   const extra =
     name === "hero"
       ? halloween
-      : ["about", "stack", "stats", "streak"].includes(name)
+      : ["stack", "stats", "streak"].includes(name)
         ? stars(793, 46)
         : "";
   return svg.replace("</svg>", css + extra + "</svg>");
@@ -103,7 +111,10 @@ try {
   const dir = "assets/expressive";
   fs.mkdirSync(dir, { recursive: true });
   let md = fs.readFileSync(join(temp, "README.md"), "utf8");
-  md = md.replace(/^<a [^\n]*src="assets\/credit-light\.svg"[^\n]*<\/a>\r?\n\r?\n/m, "");
+  md = md.replace(
+    /^<a [^\n]*src="assets\/credit-light\.svg"[^\n]*<\/a>\r?\n\r?\n/m,
+    "",
+  );
   md = md.replace(
     /<picture>.*?<img src="assets\/([\w-]+)-light.svg"([^>]+)><\/picture>/g,
     (_, name, attrs) => {
@@ -111,14 +122,27 @@ try {
         name,
         fs.readFileSync(join(temp, "assets", name + "-dark.svg"), "utf8"),
       );
-      const alias = {about:"activities","button-2":"download-lunar"};
+      const alias = {
+        about: "badges",
+        "project-lunarmod": "lunar-night",
+        "project-backrooms-lan": "backrooms-night",
+        "button-2": "download-lunar",
+      };
       const target =
-        name === "stats" ? "assets/stats.svg" : dir + "/" + (alias[name] || name) + ".svg";
+        name === "stats"
+          ? "assets/stats.svg"
+          : dir + "/" + (alias[name] || name) + ".svg";
       fs.writeFileSync(target, svg);
       const url =
         name === "stats"
           ? "https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/stats.svg?v=expressive3"
           : target;
+      if (name === "about")
+        return (
+          '<picture><source media="(max-width: 600px)" srcset="assets/expressive/badges-mobile.svg"><img src="' +
+          url +
+          '" width="100%" alt="Достижения в проектах: 11 уровней, релиз LunarMod, кооператив до 8 игроков, мод для Minecraft, Bluetooth, три языка программирования"></picture>'
+        );
       return '<img src="' + url + '"' + attrs + ">";
     },
   );
@@ -133,7 +157,10 @@ try {
         svg
           // Preserve the snake path above the calendar, remove the bottom progress bar.
           .replace(/<rect class="u [^>]+\/>/g, "")
-          .replace("<desc>", '<rect x="-16" y="-32" width="880" height="192" rx="32" fill="#0e0d11"/><desc>')
+          .replace(
+            "<desc>",
+            '<rect x="-16" y="-32" width="880" height="192" rx="32" fill="#0e0d11"/><desc>',
+          )
           .replaceAll("100%{fill:var(--ce)}", "100%{fill:#985331}")
           .replaceAll("#FF7A1A", "#CFB5FF")
           .replaceAll("#1A1828", "#36303f")
