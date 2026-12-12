@@ -123,11 +123,13 @@ try {
         fs.readFileSync(join(temp, "assets", name + "-dark.svg"), "utf8"),
       );
       const alias = {
+        hero: "tema",
         about: "badges",
-        "project-lunarmod": "lunar-night",
-        "project-backrooms-lan": "backrooms-night",
+        "project-lunarmod": "lunar-app",
+        "project-backrooms-lan": "backrooms-lan",
         "button-2": "download-lunar",
       };
+      if (name === "hero") attrs = attrs.replace(/alt="[^"]*"/, `alt="Привет, я Тёма. ${JSON.parse(fs.readFileSync("profile.json","utf8")).hero.subtitle}"`);
       const target =
         name === "stats"
           ? "assets/stats.svg"

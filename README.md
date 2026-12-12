@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/expressive/hero.svg" width="100%" alt="Привет, я Тёма">
+<img src="assets/expressive/tema.svg" width="100%" alt="Привет, я Тёма. Пишу код с 10 лет. Делаю игры для браузера, приложения для Android и моды для Minecraft.">
 
 <img src="assets/expressive/wave.svg" width="100%" alt="">
 
-<a href="https://github.com/Lilux12/backrooms-lan"><img src="assets/expressive/backrooms-night.svg" width="49%" alt="backrooms-lan"></a>&nbsp;<a href="https://github.com/Lilux12/LunarMod"><img src="assets/expressive/lunar-night.svg" width="49%" alt="LunarMod"></a>
+<a href="https://github.com/Lilux12/backrooms-lan"><img src="assets/expressive/backrooms-lan.svg" width="49%" alt="backrooms-lan"></a>&nbsp;<a href="https://github.com/Lilux12/LunarMod"><img src="assets/expressive/lunar-app.svg" width="49%" alt="LunarMod"></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/expressive/badges-mobile.svg"><img src="assets/expressive/badges.svg" width="100%" alt="Достижения в проектах: 11 уровней, релиз LunarMod, кооператив до 8 игроков, мод для Minecraft, Bluetooth, три языка программирования"></picture>
 

@@ -23,7 +23,7 @@
   "hero": {
     "greeting": "Привет, я",
     "name": "Тёма",
-    "subtitle": "Пишу код с 10 лет. Делаю игры и моды для Minecraft, паяю и прошиваю ESP32.",
+    "subtitle": "Пишу код с 10 лет. Делаю игры для браузера, приложения для Android и моды для Minecraft.",
     "typing": true,
     "avatarShape": "cookie12",
     "chips": [
@@ -32,8 +32,12 @@
         "label": "Lilux12"
       },
       {
+        "icon": "brand:android",
+        "label": "Android"
+      },
+      {
         "icon": "sports_esports",
-        "label": "Геймдев"
+        "label": "Игры"
       },
       {
         "icon": "bolt",
@@ -123,12 +127,12 @@
       "backrooms-lan": {
         "icon": "sports_esports",
         "shape": "sunny",
-        "text": "Исследуйте жёлтые коридоры вместе с друзьями. До 8 игроков по локальной сети."
+        "text": "Кооп-хоррор в браузере для 1–8 игроков. Исследуйте 11 уровней по локальной сети."
       },
       "LunarMod": {
         "icon": "dark_mode",
         "shape": "clover",
-        "text": "Дневник сна и активности для Xiaomi и Redmi. Данные хранятся на телефоне."
+        "text": "Дневник сна и активности для часов и браслетов Xiaomi и Redmi. Данные остаются на телефоне."
       }
     },
     "empty": "",
