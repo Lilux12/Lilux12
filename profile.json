@@ -49,8 +49,8 @@
         "label": "Строю лабиринты и делаю мультиплеер для Backrooms LAN."
       },
       {
-        "icon": "deployed_code",
-        "label": "Автоматизирую сортировку предметов в Minecraft на Java."
+        "icon": "dark_mode",
+        "label": "Разрабатываю LunarMod для браслетов и часов Xiaomi."
       },
       {
         "icon": "bolt",
@@ -117,7 +117,7 @@
     "source": "manual",
     "repos": [
       "backrooms-lan",
-      "autosorter-mod"
+      "LunarMod"
     ],
     "overrides": {
       "backrooms-lan": {
@@ -125,10 +125,10 @@
         "shape": "sunny",
         "text": "Кооп-хоррор в браузере. Исследуйте 11 уровней с друзьями по локальной сети."
       },
-      "autosorter-mod": {
-        "icon": "deployed_code",
+      "LunarMod": {
+        "icon": "dark_mode",
         "shape": "clover",
-        "text": "Мод для Minecraft. Раскладывает предметы по сундукам по заданным фильтрам."
+        "text": "Приложение для Xiaomi Smart Band и Redmi Watch с магазином мини-приложений RPK."
       }
     },
     "empty": "",
@@ -165,9 +165,9 @@
         "style": "filled"
       },
       {
-        "icon": "dark_mode",
-        "label": "LunarMod",
-        "url": "https://github.com/Lilux12/LunarMod",
+        "icon": "download",
+        "label": "Скачать LunarMod",
+        "url": "https://github.com/Lilux12/LunarMod/releases",
         "style": "tonal"
       }
     ]

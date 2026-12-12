@@ -50,7 +50,7 @@ function customize(name, svg) {
   if (name === "hero" && !svg.includes('<image href="data:image/'))
     throw Error("Missing GitHub avatar");
   if (name === "hero") svg = svg.replace("#73300d", "#52210c");
-  if (name === "project-autosorter-mod")
+  if (name === "project-lunarmod")
     svg = svg
       .replaceAll("#201c24", "#251b34")
       .replaceAll("#73300d", "#5a388a")
@@ -116,7 +116,7 @@ try {
       const url =
         name === "stats"
           ? "https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/stats.svg?v=expressive3"
-          : target;
+          : ["about", "button-2"].includes(name) ? target + "?v=lunar" : target;
       return '<img src="' + url + '"' + attrs + ">";
     },
   );
@@ -129,8 +129,12 @@ try {
       fs.writeFileSync(
         "assets/langs.svg",
         svg
+          // Preserve the snake path above the calendar, remove the bottom progress bar.
+          .replace(/<rect class="u [^>]+\/>/g, "")
+          .replace("<desc>", '<rect x="-16" y="-32" width="880" height="192" rx="32" fill="#0e0d11"/><desc>')
+          .replaceAll("100%{fill:var(--ce)}", "100%{fill:#985331}")
           .replaceAll("#FF7A1A", "#CFB5FF")
-          .replaceAll("#1A1828", "#211c27")
+          .replaceAll("#1A1828", "#36303f")
           .replaceAll("#0C4A6E", "#794128")
           .replaceAll("#0369A1", "#b95822")
           .replaceAll("#0EA5E9", "#ff8b38")
@@ -139,7 +143,7 @@ try {
   }
   md = md.replace(
     '<img src="assets/expressive/streak.svg"',
-    '<img src="https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/langs.svg?v=expressive3" width="97%" alt="Змейка на графике активности">\n\n<img src="assets/expressive/streak.svg"',
+    '<img src="https://raw.githubusercontent.com/Lilux12/Lilux12/main/assets/langs.svg?v=snake4" width="100%" alt="Змейка на графике активности">\n\n<img src="assets/expressive/streak.svg"',
   );
   fs.writeFileSync("README.md", md);
   if (process.env.GITHUB_ACTIONS === "true")
