@@ -1,7 +1,4 @@
 import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 const LOGIN = process.env.GITHUB_LOGIN || 'Lilux12';
 const TOKEN = process.env.GITHUB_TOKEN;
 
@@ -10,14 +7,7 @@ if (!TOKEN) {
   process.exit(1);
 }
 
-const FONT = "'Segoe UI', 'Inter', 'Helvetica Neue', 'Noto Sans', Arial, sans-serif";
-const ACCENT = '#FF7A1A';
-const TEXT = '#1E293B';
-const MUTED = '#475569';
-const DIM = '#94A3B8';
-const BG = '#FFFFFF';
-const BORDER = '#F1E4D8';
-const PALETTE = ['#FF7A1A', '#38BDF8', '#FDBA74', '#0EA5E9', '#FFD7B5', '#CBD5E1'];
+const PALETTE = ['#ff994f', '#cfb5ff', '#ffd17c', '#f4a8ba', '#a8d7cb', '#b5acbb'];
 
 const query = `
   query ($login: String!) {
@@ -95,159 +85,65 @@ const escapeXml = (value) =>
     '"': '&quot;',
   }[char]));
 
-const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const formatNumber = value => value.toLocaleString('ru-RU');
 
-function plural(value, [one, few, many]) {
-  const mod10 = value % 10;
-  const mod100 = value % 100;
-  if (mod10 === 1 && mod100 !== 11) return one;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
-  return many;
+function save(name, height, content) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="1000" height="${height}" rx="40" fill="#100e12"/>
+  ${content}
+</svg>\n`;
+  return fs.writeFile(new URL('../assets/' + name + '.svg', import.meta.url), svg);
 }
 
-const today = new Date().toLocaleDateString('ru-RU', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-});
+function text(x, y, size, label, fill = '#fff1e5') {
+  return `<text x="${x}" y="${y}" font-weight="600" font-size="${size}" fill="${fill}">${escapeXml(label)}</text>\n`;
+}
 
-const weeks = user.contributionsCollection.contributionCalendar.weeks;
-const maxDay = Math.max(
-  1,
-  ...weeks.flatMap((week) => week.contributionDays.map((day) => day.contributionCount)),
-);
-
-const stats = [
-  {
-    value: contributions,
-    label: plural(contributions, ['контрибуция', 'контрибуции', 'контрибуций']),
-    accent: true,
-  },
-  {
-    value: repoCount,
-    label: plural(repoCount, ['репозиторий', 'репозитория', 'репозиториев']),
-  },
-  { value: stars, label: plural(stars, ['звезда', 'звёзды', 'звёзд']) },
-  {
-    value: followers,
-    label: plural(followers, ['подписчик', 'подписчика', 'подписчиков']),
-  },
+const metrics = [
+  [contributions, 'Вклад за год'],
+  [repoCount, 'Репозитории'],
+  [stars, 'Звёзды'],
+  [followers, 'Подписчики'],
 ];
+const summary = metrics.map(([value, label], i) => {
+  const x = 36 + i * 241;
+  return text(x, 64, 46, formatNumber(value), PALETTE[i]) + text(x, 98, 22, label);
+}).join('');
+const weeks = user.contributionsCollection.contributionCalendar.weeks;
+const step = 932 / weeks.length;
+const grid = weeks.map(({contributionDays}, col) =>
+  contributionDays.map(({contributionCount: count, weekday}) => {
+    const color = count === 0 ? '#29242d' : count < 3 ? '#794128' :
+      count < 6 ? '#b95822' : count < 10 ? '#ff8b38' : '#ffcc80';
+    return `<rect x="${(36 + step * col).toFixed(2)}" y="${126 + 18 * weekday}" width="${(step - 4).toFixed(2)}" height="14" rx="5" fill="${color}"/>\n`;
+  }).join('')
+).join('');
+// Use the daily snake snapshot when available, otherwise render the calendar.
+let activity = grid;
+try {
+  const snapshot = await fetch('https://raw.githubusercontent.com/Lilux12/Lilux12/output/github-snake-dark.svg');
+  if (!snapshot.ok) throw new Error('HTTP ' + snapshot.status);
+  const svg = (await snapshot.text()).trim();
+  if (!svg.startsWith('<svg ') || !svg.endsWith('</svg>')) throw new Error('Invalid SVG');
+  activity = svg.replace(/width="\d+" height="\d+"/, 'x="20" y="106" width="960" height="210"')
+    .replaceAll('#FF7A1A', '#cfb5ff').replaceAll('#1A1828', '#29242d')
+    .replaceAll('#0C4A6E', '#794128').replaceAll('#0369A1', '#b95822')
+    .replaceAll('#0EA5E9', '#ff8b38').replaceAll('#38BDF8', '#ffcc80');
+} catch (error) {
+  console.warn('Using contribution calendar:', error.message);
+}
+await save('stats', activity === grid ? 280 : 326, summary + activity);
 
-const statCenters = [81, 192, 303, 413];
-const statSeparators = [136, 247, 358];
-
-const statBlocks = stats
-  .map((stat, index) => {
-    const x = statCenters[index];
-    return `
-  <text x="${x}" y="78" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="800" fill="${stat.accent ? ACCENT : TEXT}">${formatNumber(stat.value)}</text>
-  <text x="${x}" y="98" text-anchor="middle" font-family="${FONT}" font-size="10" fill="${DIM}">${stat.label}</text>`;
-  })
-  .join('');
-
-const separators = statSeparators
-  .map((x) => `<path d="M${x} 52V96" stroke="#F1F5F9"/>`)
-  .join('\n  ');
-
-const cell = 6;
-const gap = 2;
-const gridWidth = weeks.length * (cell + gap) - gap;
-const gridX = 26 + (443 - gridWidth) / 2;
-const gridY = 124;
-const opacityFor = (count) => {
-  if (count === 0) return 0;
-  const level = Math.min(4, Math.max(1, Math.ceil((count / maxDay) * 4)));
-  return [0, 0.28, 0.5, 0.74, 1][level];
-};
-
-const heatmap = weeks
-  .flatMap((week, weekIndex) =>
-    week.contributionDays.map((day) => {
-      const x = gridX + weekIndex * (cell + gap);
-      const y = gridY + day.weekday * (cell + gap);
-      const opacity = opacityFor(day.contributionCount);
-      const fill = opacity === 0 ? '#F1F5F9' : ACCENT;
-      const fillOpacity = opacity === 0 ? 1 : opacity;
-      return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${cell}" height="${cell}" rx="1.5" fill="${fill}" opacity="${fillOpacity}"><title>${day.date}: ${day.contributionCount}</title></rect>`;
-    }),
-  )
-  .join('');
-
-const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-labelledby="statsTitle statsDesc">
-  <title id="statsTitle">Статистика GitHub ${LOGIN}</title>
-  <desc id="statsDesc">${formatNumber(contributions)} контрибуций, ${repoCount} репозиториев, ${stars} звёзд, ${followers} подписчиков. Активность за последний год.</desc>
-
-  <rect x="0.5" y="0.5" width="494" height="194" rx="18" fill="${BG}" stroke="${BORDER}"/>
-  <text x="26" y="30" font-family="${FONT}" font-size="10" font-weight="700" letter-spacing="2.5" fill="${ACCENT}">СТАТИСТИКА GITHUB</text>
-  <text x="469" y="30" text-anchor="end" font-family="${FONT}" font-size="10" fill="${DIM}">обновлено ${today}</text>
-
-  ${separators}
-  ${statBlocks}
-
-  <text x="26" y="116" font-family="${FONT}" font-size="9.5" letter-spacing="1.5" fill="${DIM}">АКТИВНОСТЬ ЗА 365 ДНЕЙ</text>
-  ${heatmap}
-</svg>
-`;
-
-const percentLabel = (size) => {
-  const percent = (size / totalBytes) * 100;
-  if (percent < 1) return '<1%';
-  return `${Math.round(percent)}%`;
-};
-
-let barX = 26;
-const barWidth = 443;
-const segments = topLanguages
-  .map((language, index) => {
-    const isLast = index === topLanguages.length - 1;
-    const width = isLast
-      ? barWidth - (barX - 26)
-      : Math.max(0, (language.size / totalBytes) * barWidth - 1);
-    const rect = `<rect x="${barX.toFixed(2)}" y="52" width="${width.toFixed(2)}" height="18" fill="${PALETTE[index] || PALETTE[PALETTE.length - 1]}"/>`;
-    barX += width + (isLast ? 0 : 1);
-    return rect;
-  })
-  .join('');
-
-const legend = topLanguages
-  .map((language, index) => {
-    const column = index % 2;
-    const row = Math.floor(index / 2);
-    const x = column === 0 ? 26 : 255;
-    const y = 102 + row * 30;
-    const percentX = column === 0 ? 238 : 467;
-    return `
-  <circle cx="${x + 4}" cy="${y - 4}" r="4" fill="${PALETTE[index] || PALETTE[PALETTE.length - 1]}"/>
-  <text x="${x + 17}" y="${y}" font-family="${FONT}" font-size="13" fill="#334155">${escapeXml(language.name)}</text>
-  <text x="${percentX}" y="${y}" text-anchor="end" font-family="${FONT}" font-size="12" fill="${DIM}">${escapeXml(percentLabel(language.size))}</text>`;
-  })
-  .join('');
-
-const langsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-labelledby="langsTitle langsDesc">
-  <title id="langsTitle">Языки программирования ${LOGIN}</title>
-  <desc id="langsDesc">Распределение языков по байтам кода в публичных репозиториях.</desc>
-
-  <defs>
-    <clipPath id="langsClip">
-      <rect x="26" y="52" width="443" height="18" rx="9"/>
-    </clipPath>
-  </defs>
-
-  <rect x="0.5" y="0.5" width="494" height="194" rx="18" fill="${BG}" stroke="${BORDER}"/>
-  <text x="26" y="30" font-family="${FONT}" font-size="10" font-weight="700" letter-spacing="2.5" fill="${ACCENT}">ЯЗЫКИ</text>
-  <text x="469" y="30" text-anchor="end" font-family="${FONT}" font-size="10" fill="${DIM}">по байтам кода</text>
-
-  <g clip-path="url(#langsClip)">${segments}</g>
-  ${legend}
-</svg>
-`;
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
-await fs.mkdir(root, { recursive: true });
-await fs.writeFile(path.join(root, 'stats.svg'), statsSvg);
-await fs.writeFile(path.join(root, 'langs.svg'), langsSvg);
-
-console.log(
-  `Карточки обновлены: ${contributions} контрибуций, ${repoCount} репо, ${stars} звёзд, ${followers} подписчиков, ${topLanguages.length} языков.`,
-);
+let x = 36;
+let chart = text(36, 52, 30, 'Языки');
+const columns = Math.min(3, topLanguages.length);
+topLanguages.forEach(({name, size}, i) => {
+  const ratio = size / (totalBytes || 1);
+  const width = ratio * (928 - 4 * (topLanguages.length - 1));
+  chart += `<rect x="${x}" y="76" width="${width}" height="22" rx="10" fill="${PALETTE[i]}"/>\n`;
+  x += width + 4;
+  const pct = ratio < 0.001 ? '<0,1' : (ratio * 100).toFixed(1).replace('.', ',');
+  chart += text(36 + (i % columns) * 314, 143 + Math.floor(i / columns) * 38,
+    22, name + '  ' + pct + '%', PALETTE[i]);
+});
+await save('langs', topLanguages.length > 3 ? 216 : 178, chart);
