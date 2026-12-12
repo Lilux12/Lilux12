@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "login": "Lilux12",
+  "seed": "#ff781c",
+  "seedFromAvatar": false,
+  "scheme": "vibrant",
+  "motion": true,
+  "iconFill": true,
+  "order": [
+    "hero",
+    "wave",
+    "projects",
+    "about",
+    "stack",
+    "stats",
+    "streak",
+    "buttons",
+    "socials"
+  ],
+  "hidden": [
+    "socials"
+  ],
+  "hero": {
+    "greeting": "Привет, я",
+    "name": "Тёма",
+    "subtitle": "Пишу код с 10 лет. Делаю игры и моды для Minecraft, паяю и прошиваю ESP32.",
+    "typing": true,
+    "avatarShape": "cookie12",
+    "chips": [
+      {
+        "icon": "brand:github",
+        "label": "Lilux12"
+      },
+      {
+        "icon": "sports_esports",
+        "label": "Геймдев"
+      },
+      {
+        "icon": "bolt",
+        "label": "ESP32"
+      }
+    ]
+  },
+  "about": {
+    "title": "Чем я занимаюсь",
+    "items": [
+      {
+        "icon": "sports_esports",
+        "label": "Строю лабиринты и делаю мультиплеер для Backrooms LAN."
+      },
+      {
+        "icon": "deployed_code",
+        "label": "Автоматизирую сортировку предметов в Minecraft на Java."
+      },
+      {
+        "icon": "bolt",
+        "label": "Собираю устройства на ESP32 от схемы до прошивки."
+      }
+    ]
+  },
+  "stack": {
+    "title": "Мои инструменты",
+    "groups": [
+      {
+        "title": "Языки",
+        "items": [
+          {
+            "icon": "brand:cplusplus",
+            "label": "C++"
+          },
+          {
+            "icon": "brand:python",
+            "label": "Python"
+          },
+          {
+            "icon": "brand:openjdk",
+            "label": "Java"
+          },
+          {
+            "icon": "brand:javascript",
+            "label": "JavaScript"
+          },
+          {
+            "icon": "brand:kotlin",
+            "label": "Kotlin"
+          }
+        ]
+      },
+      {
+        "title": "Разработка",
+        "items": [
+          {
+            "icon": "brand:nodedotjs",
+            "label": "Node.js"
+          },
+          {
+            "icon": "brand:git",
+            "label": "Git"
+          },
+          {
+            "icon": "brand:linux",
+            "label": "Linux"
+          },
+          {
+            "icon": "deployed_code",
+            "label": "Three.js"
+          },
+          {
+            "icon": "bolt",
+            "label": "Arduino"
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "source": "manual",
+    "repos": [
+      "backrooms-lan",
+      "autosorter-mod"
+    ],
+    "overrides": {
+      "backrooms-lan": {
+        "icon": "sports_esports",
+        "shape": "sunny",
+        "text": "Кооп-хоррор в браузере. Исследуйте 11 уровней с друзьями по локальной сети."
+      },
+      "autosorter-mod": {
+        "icon": "deployed_code",
+        "shape": "clover",
+        "text": "Мод для Minecraft. Раскладывает предметы по сундукам по заданным фильтрам."
+      }
+    },
+    "empty": "",
+    "fork": "Форк"
+  },
+  "stats": {
+    "title": "Активность на GitHub",
+    "stars": "Звёзды",
+    "contributions": "Вклад за год",
+    "repos": "Репозитории",
+    "followers": "Подписчики",
+    "calendar": "За три недели",
+    "weekdays": "ВПВСЧПС",
+    "languages": "Языки в репозиториях",
+    "showLanguages": true
+  },
+  "streak": {
+    "title": "Дни с вкладом подряд",
+    "current": "Сейчас",
+    "longest": "Рекорд за год",
+    "days": "дн."
+  },
+  "socials": {
+    "items": [],
+    "variant": "chip",
+    "fill": "tonal"
+  },
+  "buttons": {
+    "items": [
+      {
+        "icon": "book_2",
+        "label": "Все репозитории",
+        "url": "",
+        "style": "filled"
+      },
+      {
+        "icon": "dark_mode",
+        "label": "LunarMod",
+        "url": "https://github.com/Lilux12/LunarMod",
+        "style": "tonal"
+      }
+    ]
+  }
+}
